@@ -1,15 +1,19 @@
 import { CalendarCheck2 } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { AuthIntro } from './AuthIntro'
 
 export function AuthLayout({
   title,
   subtitle,
   children,
   footer,
+  showIntro = false,
 }: {
   title: string
   subtitle: string
   children: React.ReactNode
   footer: React.ReactNode
+  showIntro?: boolean
 }) {
   return (
     <div className="flex min-h-dvh flex-col justify-center bg-canvas px-4 py-8">
@@ -19,7 +23,15 @@ export function AuthLayout({
             <CalendarCheck2 className="h-6 w-6" aria-hidden="true" />
           </span>
           <p className="text-sm font-semibold uppercase tracking-widest text-primary">KII Booking</p>
-          <h1 className="mt-2 text-[32px] font-bold leading-tight tracking-tight">{title}</h1>
+          {showIntro && <AuthIntro />}
+          <h1
+            className={cn(
+              'mt-2 font-bold leading-tight tracking-tight',
+              showIntro ? 'text-[28px]' : 'text-[32px]',
+            )}
+          >
+            {title}
+          </h1>
           <p className="mt-2 text-sm text-muted">{subtitle}</p>
         </div>
         <div className="card">{children}</div>

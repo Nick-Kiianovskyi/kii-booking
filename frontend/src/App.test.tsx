@@ -45,6 +45,19 @@ describe('routing and authentication', () => {
       expect(screen.getByTestId('location').textContent).toBe('/signin')
     })
     expect(screen.getByRole('heading', { name: 'Welcome back' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'How it works' })).not.toBeInTheDocument()
+  })
+
+  it('shows the marketing intro on the signup screen', async () => {
+    appAt('/signup')
+
+    expect(
+      screen.getByRole('heading', {
+        name: 'Appointment booking powered by your Google Calendar',
+      }),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'How it works' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Why KII Booking' })).toBeInTheDocument()
   })
 
   it('signs in, fetches /auth/me and lands on the dashboard', async () => {
