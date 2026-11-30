@@ -1,12 +1,12 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { AuthIntro } from './AuthIntro'
+import { AuthInfoLinks } from './AuthInfoLinks'
 
-describe('AuthIntro', () => {
+describe('AuthInfoLinks', () => {
   it('opens How it works with business and client steps', async () => {
     const user = userEvent.setup()
-    render(<AuthIntro />)
+    render(<AuthInfoLinks />)
 
     await user.click(screen.getByRole('button', { name: 'How it works' }))
 
@@ -22,7 +22,7 @@ describe('AuthIntro', () => {
 
   it('opens Why KII Booking and closes with the close button', async () => {
     const user = userEvent.setup()
-    render(<AuthIntro />)
+    render(<AuthInfoLinks />)
 
     await user.click(screen.getByRole('button', { name: 'Why KII Booking' }))
     expect(await screen.findByRole('dialog')).toBeInTheDocument()
@@ -35,7 +35,7 @@ describe('AuthIntro', () => {
 
   it('closes the modal with Escape', async () => {
     const user = userEvent.setup()
-    render(<AuthIntro />)
+    render(<AuthInfoLinks />)
 
     await user.click(screen.getByRole('button', { name: 'How it works' }))
     expect(await screen.findByRole('dialog')).toBeInTheDocument()

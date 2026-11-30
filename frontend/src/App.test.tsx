@@ -45,17 +45,24 @@ describe('routing and authentication', () => {
       expect(screen.getByTestId('location').textContent).toBe('/signin')
     })
     expect(screen.getByRole('heading', { name: 'Welcome back' })).toBeInTheDocument()
+    expect(screen.getByText('KII Booking')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'How it works' })).not.toBeInTheDocument()
   })
 
-  it('shows the marketing intro on the signup screen', async () => {
+  it('shows the hero and bottom info links on the signup screen', async () => {
     appAt('/signup')
 
     expect(
-      screen.getByRole('heading', {
+      screen.getByRole('img', { name: /available time slots/i }),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Create your account' })).toBeInTheDocument()
+    expect(screen.queryByText('KII Booking')).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('heading', {
         name: 'Appointment booking powered by your Google Calendar',
       }),
-    ).toBeInTheDocument()
+    ).not.toBeInTheDocument()
+    expect(screen.getByText(/Already have an account/)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'How it works' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Why KII Booking' })).toBeInTheDocument()
   })

@@ -25,6 +25,9 @@ const whyItems = [
   'Secure Google authentication',
 ]
 
+const linkClassName =
+  "relative text-[11px] font-medium text-primary hover:underline after:absolute after:-inset-y-4 after:inset-x-0 after:content-['']"
+
 function BulletList({ items }: { items: string[] }) {
   return (
     <ul className="space-y-2 text-sm text-muted">
@@ -40,32 +43,19 @@ function BulletList({ items }: { items: string[] }) {
   )
 }
 
-export function AuthIntro() {
+export function AuthInfoLinks() {
   const [openModal, setOpenModal] = useState<'how' | 'why' | null>(null)
 
   return (
-    <div className="mt-3 w-full">
-      <h2 className="text-sm font-medium text-ink">
-        Appointment booking powered by your Google Calendar
-      </h2>
-      <p className="mt-1 text-xs text-muted">Let clients book available time slots.</p>
-
-      <div className="mt-1 flex flex-wrap items-center justify-center text-xs text-primary">
-        <button
-          type="button"
-          onClick={() => setOpenModal('how')}
-          className="inline-flex min-h-touch items-center px-1 font-medium hover:underline"
-        >
+    <>
+      <div className="mt-5 flex flex-wrap items-center justify-center text-[11px] text-primary">
+        <button type="button" onClick={() => setOpenModal('how')} className={linkClassName}>
           How it works
         </button>
-        <span aria-hidden="true" className="text-muted">
+        <span aria-hidden="true" className="px-2 text-muted">
           •
         </span>
-        <button
-          type="button"
-          onClick={() => setOpenModal('why')}
-          className="inline-flex min-h-touch items-center px-1 font-medium hover:underline"
-        >
+        <button type="button" onClick={() => setOpenModal('why')} className={linkClassName}>
           Why KII Booking
         </button>
       </div>
@@ -92,6 +82,6 @@ export function AuthIntro() {
       >
         <BulletList items={whyItems} />
       </BottomSheet>
-    </div>
+    </>
   )
 }
