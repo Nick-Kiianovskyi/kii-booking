@@ -49,8 +49,9 @@ export function AuthLayout({
           )}
           <h1
             className={cn(
-              'font-bold leading-tight tracking-tight',
-              showIntro ? 'text-[28px]' : 'mt-2 text-[32px]',
+              showIntro
+                ? 'sr-only'
+                : 'mt-2 text-[32px] font-bold leading-tight tracking-tight',
             )}
           >
             {title}

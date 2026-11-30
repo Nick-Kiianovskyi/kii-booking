@@ -28,6 +28,9 @@ const whyItems = [
 const linkClassName =
   "relative text-[11px] font-medium text-primary hover:underline after:absolute after:-inset-y-4 after:inset-x-0 after:content-['']"
 
+const highlightedLinkClassName =
+  "relative rounded bg-warning/25 px-1.5 text-[11px] font-semibold text-ink hover:bg-warning/40 after:absolute after:-inset-y-4 after:inset-x-0 after:content-['']"
+
 function BulletList({ items }: { items: string[] }) {
   return (
     <ul className="space-y-2 text-sm text-muted">
@@ -49,7 +52,11 @@ export function AuthInfoLinks() {
   return (
     <>
       <div className="flex flex-wrap items-center justify-center text-[11px] text-primary">
-        <button type="button" onClick={() => setOpenModal('how')} className={linkClassName}>
+        <button
+          type="button"
+          onClick={() => setOpenModal('how')}
+          className={highlightedLinkClassName}
+        >
           How it works
         </button>
         <span aria-hidden="true" className="px-2 text-muted">
