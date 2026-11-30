@@ -17,12 +17,17 @@ export function AuthLayout({
   showIntro?: boolean
 }) {
   return (
-    <div className="flex min-h-dvh flex-col justify-center bg-canvas px-4 py-8">
+    <div
+      className={cn(
+        'flex min-h-dvh flex-col justify-center bg-canvas px-4',
+        showIntro ? 'py-6' : 'py-8',
+      )}
+    >
       <div className="mx-auto w-full max-w-md">
         <div
           className={cn(
             'flex flex-col items-center text-center',
-            showIntro ? 'mb-6' : 'mb-8',
+            showIntro ? 'mb-4' : 'mb-8',
           )}
         >
           {showIntro ? (
@@ -52,8 +57,15 @@ export function AuthLayout({
           </h1>
           {subtitle && <p className="mt-2 text-sm text-muted">{subtitle}</p>}
         </div>
-        <div className="card">{children}</div>
-        <div className="mt-6 text-center text-sm text-muted">{footer}</div>
+        <div className={cn('card', showIntro && 'p-4 sm:p-5')}>{children}</div>
+        <div
+          className={cn(
+            'text-center text-sm text-muted',
+            showIntro ? 'mt-4' : 'mt-6',
+          )}
+        >
+          {footer}
+        </div>
       </div>
     </div>
   )

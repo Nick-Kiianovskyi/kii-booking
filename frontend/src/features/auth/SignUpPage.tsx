@@ -48,10 +48,10 @@ export function SignUpPage() {
         </>
       }
     >
-      <form onSubmit={handleSubmit} noValidate className="space-y-4">
+      <form onSubmit={handleSubmit} noValidate className="space-y-3">
         {error && <Alert tone="error">{error}</Alert>}
         <div>
-          <Label htmlFor="name">Business name</Label>
+          <Label className="mb-1" htmlFor="name">Business name</Label>
           <Input
             id="name"
             name="name"
@@ -63,7 +63,7 @@ export function SignUpPage() {
           />
         </div>
         <div>
-          <Label htmlFor="email">Email</Label>
+          <Label className="mb-1" htmlFor="email">Email</Label>
           <Input
             id="email"
             name="email"
@@ -77,7 +77,7 @@ export function SignUpPage() {
           />
         </div>
         <div>
-          <Label htmlFor="password">Password</Label>
+          <Label className="mb-1" htmlFor="password">Password</Label>
           <Input
             id="password"
             name="password"
