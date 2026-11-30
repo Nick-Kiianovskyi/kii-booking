@@ -1,20 +1,6 @@
 import { useState } from 'react'
+import howItWorks from '@/assets/how_it_works.webp'
 import { BottomSheet } from '@/components/ui/bottom-sheet'
-
-const businessSteps = [
-  'Register your business',
-  'Connect Google Calendar',
-  'Share your booking link',
-  'Receive bookings automatically',
-]
-
-const clientSteps = [
-  'Open your booking page',
-  'See real-time availability',
-  'Select a convenient time',
-  'Receive instant confirmation',
-  'Appointment appears in the business Google Calendar',
-]
 
 const whyItems = [
   'No CRM complexity',
@@ -72,14 +58,11 @@ export function AuthInfoLinks() {
         onOpenChange={(open) => setOpenModal(open ? 'how' : null)}
         title="How it works"
       >
-        <section>
-          <h3 className="mb-2 text-sm font-semibold text-ink">If you are a Business</h3>
-          <BulletList items={businessSteps} />
-        </section>
-        <section className="mt-4">
-          <h3 className="mb-2 text-sm font-semibold text-ink">If you are a Client</h3>
-          <BulletList items={clientSteps} />
-        </section>
+        <img
+          src={howItWorks}
+          alt="KII Booking flow: connect Google Calendar, share your booking link and receive bookings automatically"
+          className="h-auto w-full rounded-lg object-contain"
+        />
       </BottomSheet>
 
       <BottomSheet

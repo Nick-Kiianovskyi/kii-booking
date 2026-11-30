@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { AuthInfoLinks } from './AuthInfoLinks'
 
 describe('AuthInfoLinks', () => {
-  it('opens How it works with business and client steps', async () => {
+  it('opens How it works with the image instead of text steps', async () => {
     const user = userEvent.setup()
     render(<AuthInfoLinks />)
 
@@ -12,12 +12,9 @@ describe('AuthInfoLinks', () => {
 
     expect(await screen.findByRole('dialog')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'How it works' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'If you are a Business' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'If you are a Client' })).toBeInTheDocument()
-    expect(screen.getByText('Receive bookings automatically')).toBeInTheDocument()
-    expect(
-      screen.getByText('Appointment appears in the business Google Calendar'),
-    ).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /connect Google Calendar/i })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'If you are a Business' })).not.toBeInTheDocument()
+    expect(screen.queryByText('Receive bookings automatically')).not.toBeInTheDocument()
   })
 
   it('opens Why KII Booking and closes with the close button', async () => {
