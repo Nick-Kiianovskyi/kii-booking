@@ -5,7 +5,7 @@ export function SignupHero() {
     <img
       src={signupHero}
       alt="Clients booking available time slots synced from Google Calendar"
-      className="mx-auto mb-4 h-auto max-h-[180px] w-full object-contain"
+      className="mx-auto mb-4 h-auto w-full object-contain"
     />
   )
 }
