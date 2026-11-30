@@ -11,7 +11,7 @@ export function AuthLayout({
   showIntro = false,
 }: {
   title: string
-  subtitle: string
+  subtitle?: string
   children: React.ReactNode
   footer: React.ReactNode
   showIntro?: boolean
@@ -37,19 +37,23 @@ export function AuthLayout({
               </p>
             </>
           )}
+          {showIntro && (
+            <div className="mb-3">
+              <AuthInfoLinks />
+            </div>
+          )}
           <h1
             className={cn(
-              'mt-2 font-bold leading-tight tracking-tight',
-              showIntro ? 'text-[28px]' : 'text-[32px]',
+              'font-bold leading-tight tracking-tight',
+              showIntro ? 'text-[28px]' : 'mt-2 text-[32px]',
             )}
           >
             {title}
           </h1>
-          <p className="mt-2 text-sm text-muted">{subtitle}</p>
+          {subtitle && <p className="mt-2 text-sm text-muted">{subtitle}</p>}
         </div>
         <div className="card">{children}</div>
         <div className="mt-6 text-center text-sm text-muted">{footer}</div>
-        {showIntro && <AuthInfoLinks />}
       </div>
     </div>
   )

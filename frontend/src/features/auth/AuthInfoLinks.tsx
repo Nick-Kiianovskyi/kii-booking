@@ -48,7 +48,7 @@ export function AuthInfoLinks() {
 
   return (
     <>
-      <div className="mt-5 flex flex-wrap items-center justify-center text-[11px] text-primary">
+      <div className="flex flex-wrap items-center justify-center text-[11px] text-primary">
         <button type="button" onClick={() => setOpenModal('how')} className={linkClassName}>
           How it works
         </button>

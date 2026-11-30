@@ -38,7 +38,6 @@ export function SignUpPage() {
   return (
     <AuthLayout
       title="Create your account"
-      subtitle="Set up booking in under a minute."
       showIntro
       footer={
         <>

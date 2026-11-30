@@ -49,13 +49,17 @@ describe('routing and authentication', () => {
     expect(screen.queryByRole('button', { name: 'How it works' })).not.toBeInTheDocument()
   })
 
-  it('shows the hero and bottom info links on the signup screen', async () => {
+  it('shows the hero and info links above the heading on the signup screen', async () => {
     appAt('/signup')
 
     expect(
       screen.getByRole('img', { name: /available time slots/i }),
     ).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Create your account' })).toBeInTheDocument()
+    const howLink = screen.getByRole('button', { name: 'How it works' })
+    const heading = screen.getByRole('heading', { name: 'Create your account' })
+    expect(howLink.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Why KII Booking' })).toBeInTheDocument()
+    expect(screen.queryByText('Set up booking in under a minute.')).not.toBeInTheDocument()
     expect(screen.queryByText('KII Booking')).not.toBeInTheDocument()
     expect(
       screen.queryByRole('heading', {
@@ -63,8 +67,6 @@ describe('routing and authentication', () => {
       }),
     ).not.toBeInTheDocument()
     expect(screen.getByText(/Already have an account/)).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'How it works' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Why KII Booking' })).toBeInTheDocument()
   })
 
   it('signs in, fetches /auth/me and lands on the dashboard', async () => {
