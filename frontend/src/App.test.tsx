@@ -69,6 +69,35 @@ describe('routing and authentication', () => {
     expect(screen.getByText(/Already have an account/)).toBeInTheDocument()
   })
 
+  it('shows legal links at the bottom of the signup screen', () => {
+    appAt('/signup')
+
+    const signInLink = screen.getByRole('link', { name: 'Sign in' })
+    const legalNav = screen.getByRole('navigation', { name: 'Legal pages' })
+    expect(signInLink.compareDocumentPosition(legalNav) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about')
+    expect(screen.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy')
+    expect(screen.getByRole('link', { name: 'Terms' })).toHaveAttribute('href', '/terms')
+  })
+
+  it.each([
+    ['/about', 'Appointments, made simpler.'],
+    ['/privacy', 'Privacy Policy'],
+    ['/terms', 'Terms of Service'],
+  ])('renders the public %s page instead of the legacy slug redirect', async (route, heading) => {
+    appAt(route)
+
+    expect(await screen.findByRole('heading', { name: heading })).toBeInTheDocument()
+    expect(screen.getByTestId('location').textContent).toBe(route)
+  })
+
+  it('uses the updated contact email on legal pages', () => {
+    appAt('/privacy')
+
+    expect(screen.getAllByRole('link', { name: 'k.creideiki@gmail.com' }).length).toBeGreaterThan(0)
+    expect(screen.queryByRole('link', { name: 'contact@kii-booking.com' })).not.toBeInTheDocument()
+  })
+
   it('signs in, fetches /auth/me and lands on the dashboard', async () => {
     const fetchMock = vi.fn().mockImplementation((input: string, init?: RequestInit) => {
       const url = String(input)

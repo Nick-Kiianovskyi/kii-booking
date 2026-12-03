@@ -41,10 +41,28 @@ export function SignUpPage() {
       showIntro
       footer={
         <>
-          Already have an account?{' '}
-          <Link className="font-semibold text-primary hover:underline" to="/signin">
-            Sign in
-          </Link>
+          <p>
+            Already have an account?{' '}
+            <Link className="font-semibold text-primary hover:underline" to="/signin">
+              Sign in
+            </Link>
+          </p>
+          <nav
+            aria-label="Legal pages"
+            className="mt-3 flex flex-wrap items-center justify-center gap-x-2 text-xs text-muted"
+          >
+            <Link className="inline-flex min-h-touch items-center px-1 hover:text-primary hover:underline" to="/about">
+              About
+            </Link>
+            <span aria-hidden="true">•</span>
+            <Link className="inline-flex min-h-touch items-center px-1 hover:text-primary hover:underline" to="/privacy">
+              Privacy
+            </Link>
+            <span aria-hidden="true">•</span>
+            <Link className="inline-flex min-h-touch items-center px-1 hover:text-primary hover:underline" to="/terms">
+              Terms
+            </Link>
+          </nav>
         </>
       }
     >

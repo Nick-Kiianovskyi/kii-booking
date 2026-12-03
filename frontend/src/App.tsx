@@ -12,6 +12,9 @@ import { GoogleConnectPage } from '@/features/google/GoogleConnectPage'
 import { OAuthCallbackPage } from '@/features/google/OAuthCallbackPage'
 import { NotFoundPage } from '@/features/NotFoundPage'
 import { SchedulePage } from '@/features/schedule/SchedulePage'
+import { AboutPage } from '@/features/legal/AboutPage'
+import { PrivacyPage } from '@/features/legal/PrivacyPage'
+import { TermsPage } from '@/features/legal/TermsPage'
 
 function LandingRedirect() {
   const { isAuthenticated } = useAuth()
@@ -38,6 +41,10 @@ export default function App() {
       <Route path="/" element={<LandingRedirect />} />
       <Route path="/signup" element={<SignUpPage />} />
       <Route path="/signin" element={<SignInPage />} />
+
+      <Route path="/about" element={<AboutPage />} />
+      <Route path="/privacy" element={<PrivacyPage />} />
+      <Route path="/terms" element={<TermsPage />} />
 
       <Route path="/dashboard" element={<Protected><DashboardPage /></Protected>} />
       <Route path="/schedule" element={<Protected><SchedulePage /></Protected>} />
